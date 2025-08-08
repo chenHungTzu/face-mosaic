@@ -1,0 +1,149 @@
+body, :host {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: #f2f6fa;
+  color: #222;
+  min-height: 100vh;
+}
+
+.upload-section {
+  margin: 32px auto 16px auto;
+  text-align: center;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.upload-section label {
+  display: inline-block;
+  padding: 10px 28px;
+  background: #fff;
+  color: #4f8cff;
+  border: 2px solid #4f8cff;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border 0.2s;
+  margin-bottom: 0;
+}
+.upload-section label:hover {
+  background: #4f8cff;
+  color: #fff;
+}
+
+.action-section {
+  text-align: center;
+  margin-bottom: 16px;
+  button {
+    margin: 0 8px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    box-shadow: 0 2px 8px 0 #e0e7ef;
+  }
+  .mosaic-btn {
+    background: #4f8cff;
+    color: #fff;
+  }
+  .mosaic-btn:disabled {
+    background: #b3d1ff;
+    color: #fff;
+    cursor: not-allowed;
+  }
+  .export-btn {
+    background: #fff;
+    color: #4f8cff;
+    border: 2px solid #4f8cff;
+  }
+  .export-btn:disabled {
+    color: #b3d1ff;
+    border-color: #b3d1ff;
+    cursor: not-allowed;
+  }
+}
+
+.canvas-section {
+  margin: 0 auto 32px auto;
+  max-width: 90vw;
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid #e0e7ef;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+  padding: 24px 0 24px 0;
+}
+
+.canvas-tip {
+  text-align: center;
+  color: #ff4f4f;
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  animation: tip-blink 1.2s infinite alternate;
+}
+
+@keyframes tip-blink {
+  from { opacity: 1; }
+  to { opacity: 0.6; }
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+  border-radius: 12px;
+  background: #fff;
+  min-width: 320px;
+}
+
+.face-canvas {
+  display: block;
+  max-width: 80vw;
+  max-height: 70vh;
+  border-radius: 12px;
+  border: 2px solid #4f8cff;
+  background: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0,0,0,0.04);
+}
+
+.mosaic-highlight {
+  position: absolute;
+  border: 2px dashed #ff4f4f;
+  border-radius: 8px;
+  box-sizing: border-box;
+  pointer-events: none;
+  z-index: 2;
+  animation: highlight-pulse 1.2s infinite alternate;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  /* 修正跑版：讓 highlight 完全覆蓋 canvas 對應區域 */
+  pointer-events: none;
+}
+
+@keyframes highlight-pulse {
+  from { box-shadow: 0 0 0 0 #ff4f4f33; }
+  to { box-shadow: 0 0 12px 4px #ff4f4f33; }
+}
+
+
+@media (max-width: 600px) {
+  .face-canvas {
+    max-width: 98vw;
+    max-height: 50vh;
+  }
+  .canvas-wrapper {
+    max-width: 98vw;
+  }
+  .canvas-section {
+    padding: 8px 0 8px 0;
+  }
+}

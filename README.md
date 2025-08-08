@@ -1,27 +1,39 @@
-# FaceMosaic
+# 人臉馬賽克工具
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+## 功能簡介
 
-## Development server
+- 上傳圖片（支援 jpg/png/jpeg/bmp/gif）
+- 一鍵自動偵測人臉並加上馬賽克
+- 點擊馬賽克區塊可取消該區塊的馬賽克
+- 匯出處理後的圖片
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 使用方式
 
-## Code scaffolding
+1. 安裝依賴套件
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+   ```
+   npm install
+   ```
+2. 啟動專案
 
-## Build
+   ```
+   npm start
+   ```
+3. 開啟瀏覽器進入 `http://localhost:4200`
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+   - 點擊「選擇圖片」上傳圖片
+   - 點擊「自動馬賽克」進行人臉偵測與馬賽克
+   - 點擊馬賽克區塊可取消該區塊的馬賽克
+   - 點擊「匯出圖片」下載處理後的圖片
 
-## Running unit tests
+## 技術棧
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Angular 17+
+- face-api.js
+- canvas
+- @tensorflow/tfjs-node
 
-## Running end-to-end tests
+## 注意事項
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- 請將 face-api.js 的模型檔案放置於 `/assets/models` 目錄下
+- 僅於現有檔案（.ts/.html/.scss）實作
